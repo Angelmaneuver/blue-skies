@@ -16,7 +16,7 @@ class Installer {
   constructor(private readonly destination: string) {}
 
   public get isInstalled(): boolean {
-    const file = new File(this.destination);
+    const file = new File(this.destination, {});
 
     const match = file.content.toString().match(Installer.pattern) ?? [];
 
@@ -38,7 +38,7 @@ ${data}
   }
 
   private async write(data: string): Promise<void> {
-    const file = new File(this.destination);
+    const file = new File(this.destination, {});
 
     file.content = this.clear(file.toString()) + data;
 
