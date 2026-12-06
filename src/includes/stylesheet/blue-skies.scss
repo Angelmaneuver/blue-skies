@@ -172,7 +172,16 @@ body {
      */
     .monaco-button {
       &.monaco-text-button {
-        border-style: inset;
+        /** 以下を除外
+         *  - エージェントウィンドウのCustomizations配下のテキストボタン
+         */
+        &:not(
+          .ai-customization-toolbar .customization-link-button,
+          .ai-customization-toolbar .customization-link-button *
+        ) {
+          border-style: inset;
+        }
+
         filter: drop-shadow(0 0 5px);
 
         &:hover {

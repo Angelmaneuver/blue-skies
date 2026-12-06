@@ -2,7 +2,7 @@ import * as path from 'path';
 
 import { window, commands, l10n } from 'vscode';
 
-import Installer, { isInstallable, getTarget } from './installer';
+import Installer, { isInstallable, getTargets } from './installer';
 import { WorkbenchSetting } from './settings';
 import error from './_error';
 
@@ -24,9 +24,11 @@ async function install(): Promise<void> {
       return;
     }
 
-    const installer = new Installer(path.join(...getTarget()));
+    for (const target of getTargets()) {
+      const installer = new Installer(path.join(...target));
 
-    await installer.install();
+      await installer.install();
+    }
 
     const workbench = new WorkbenchSetting();
 

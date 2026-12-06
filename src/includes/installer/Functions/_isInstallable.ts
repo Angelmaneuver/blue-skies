@@ -4,19 +4,15 @@ import { l10n } from 'vscode';
 
 import { isWritable } from '../../utils/file';
 
-import getTarget from './_getTarget';
+import getTargets from './_getTargets';
 
 function isInstallable(): void {
-  const targets = [path.join(...getTarget())];
-
   let target = '';
 
   try {
-    targets.forEach((value) => {
-      target = value;
-
-      isWritable(target);
-    });
+    for (const target of getTargets()) {
+      isWritable(path.join(...target));
+    }
   } catch (e) {
     throw new Error(
       l10n.t(

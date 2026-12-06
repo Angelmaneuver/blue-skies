@@ -1,5 +1,5 @@
 import getAppRoot from './_getAppRoot';
-import getTarget from './_getTarget';
+import getTargets from './_getTargets';
 import isInstallable from './_isInstallable';
 
-export { getAppRoot, getTarget, isInstallable };
+export { getAppRoot, getTargets, isInstallable };

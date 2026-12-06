@@ -1,6 +1,6 @@
-import { getAppRoot, getTarget, isInstallable } from './Functions';
+import { getAppRoot, getTargets, isInstallable } from './Functions';
 import Installer from './_Class';
 
 export default Installer;
 
-export { getAppRoot, getTarget, isInstallable };
+export { getAppRoot, getTargets, isInstallable };

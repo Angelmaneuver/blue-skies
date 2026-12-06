@@ -2,15 +2,17 @@ import * as path from 'path';
 
 import { commands } from 'vscode';
 
-import Installer, { getTarget } from './installer';
+import Installer, { getTargets } from './installer';
 import { WorkbenchSetting } from './settings';
 import error from './_error';
 
 async function uninstall(): Promise<void> {
   try {
-    const installer = new Installer(path.join(...getTarget()));
+    for (const target of getTargets()) {
+      const installer = new Installer(path.join(...target));
 
-    await installer.uninstall();
+      await installer.uninstall();
+    }
 
     const workbench = new WorkbenchSetting();
 
