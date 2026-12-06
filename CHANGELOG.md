@@ -1,5 +1,10 @@
 # Change Log
 
+### 0.0.7
+
+- Support for the Agent Window
+- Improved the readbility of the right sidebar
+
 ### 0.0.6
 
 - Fixed to prevent the installable check when working remotely
