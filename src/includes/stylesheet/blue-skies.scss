@@ -447,6 +447,17 @@ body {
     }
 
     /**
+     * サイドバー (右側)
+     */
+    .part.right {
+      background: radial-gradient(
+        ellipse at bottom left,
+        var(--vscode-panel-background) 2%,
+        var(--blue-skies-panel-background)
+      );
+    }
+
+    /**
      * エディター
      */
     .part.editor {
